@@ -1,4 +1,4 @@
-from client_types import REGULAR, VIP, NEW
+from constants.client_types import REGULAR, VIP, NEW
 
 
 class ExcelFileClientsRepository:

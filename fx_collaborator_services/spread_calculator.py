@@ -1,6 +1,6 @@
 from abc import ABC, abstractmethod
 
-from client_types import NEW, VIP, REGULAR
+from constants.client_types import NEW, VIP, REGULAR
 
 
 class SpreadCalculatorServiceStrategy(ABC):

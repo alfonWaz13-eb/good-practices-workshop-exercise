@@ -1,6 +1,6 @@
 from abc import ABC, abstractmethod
 
-from services.currencies import USD, EUR, GBP
+from constants.currencies import USD, EUR, GBP
 
 
 class MarketRateProvider(ABC):
