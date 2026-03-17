@@ -2,7 +2,7 @@ import smtplib
 import sqlite3
 from datetime import datetime
 
-from excel_file_clients_repository import ExcelFileClientsRepository
+from repositories.excel_file_clients_repository import ExcelFileClientsRepository
 
 
 class RateCalculationService:
