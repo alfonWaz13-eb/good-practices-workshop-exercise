@@ -3,6 +3,9 @@ from unittest.mock import patch, MagicMock
 
 from rate_calculation_service import RateCalculationService
 
+PATCH_SMTP = 'smtplib.SMTP'
+PATCH_DB = 'sqlite3.connect'
+
 
 def setup_mocks(mock_db, mock_smtp):
     """Configura los mocks de base de datos y SMTP."""
@@ -14,8 +17,8 @@ def setup_mocks(mock_db, mock_smtp):
 
 class TestRateCalculationServiceMarketRates:
 
-    @patch('rate_calculation_service.smtplib.SMTP')
-    @patch('rate_calculation_service.sqlite3.connect')
+    @patch(PATCH_SMTP)
+    @patch(PATCH_DB)
     def test_market_rate_usd_to_eur(self, mock_db, mock_smtp):
         setup_mocks(mock_db, mock_smtp)
         service = RateCalculationService()
@@ -25,8 +28,8 @@ class TestRateCalculationServiceMarketRates:
         # market_rate=1.23, spread=0.02, fee=0.00615 (REGULAR: 0.5%)
         assert rate == pytest.approx(1.25615, rel=1e-5)
 
-    @patch('rate_calculation_service.smtplib.SMTP')
-    @patch('rate_calculation_service.sqlite3.connect')
+    @patch(PATCH_SMTP)
+    @patch(PATCH_DB)
     def test_market_rate_eur_to_usd(self, mock_db, mock_smtp):
         setup_mocks(mock_db, mock_smtp)
         service = RateCalculationService()
@@ -36,8 +39,8 @@ class TestRateCalculationServiceMarketRates:
         # market_rate=0.81, spread=0.02, fee=0.00405 (REGULAR: 0.5%)
         assert rate == pytest.approx(0.83405, rel=1e-5)
 
-    @patch('rate_calculation_service.smtplib.SMTP')
-    @patch('rate_calculation_service.sqlite3.connect')
+    @patch(PATCH_SMTP)
+    @patch(PATCH_DB)
     def test_market_rate_usd_to_gbp(self, mock_db, mock_smtp):
         setup_mocks(mock_db, mock_smtp)
         service = RateCalculationService()
@@ -47,8 +50,8 @@ class TestRateCalculationServiceMarketRates:
         # market_rate=1.45, spread=0.02, fee=0.00725 (REGULAR: 0.5%)
         assert rate == pytest.approx(1.47725, rel=1e-5)
 
-    @patch('rate_calculation_service.smtplib.SMTP')
-    @patch('rate_calculation_service.sqlite3.connect')
+    @patch(PATCH_SMTP)
+    @patch(PATCH_DB)
     def test_market_rate_gbp_to_usd(self, mock_db, mock_smtp):
         setup_mocks(mock_db, mock_smtp)
         service = RateCalculationService()
@@ -58,8 +61,8 @@ class TestRateCalculationServiceMarketRates:
         # market_rate=0.69, spread=0.02, fee=0.00345 (REGULAR: 0.5%)
         assert rate == pytest.approx(0.71345, rel=1e-5)
 
-    @patch('rate_calculation_service.smtplib.SMTP')
-    @patch('rate_calculation_service.sqlite3.connect')
+    @patch(PATCH_SMTP)
+    @patch(PATCH_DB)
     def test_market_rate_eur_to_gbp(self, mock_db, mock_smtp):
         setup_mocks(mock_db, mock_smtp)
         service = RateCalculationService()
@@ -69,8 +72,8 @@ class TestRateCalculationServiceMarketRates:
         # market_rate=1.17, spread=0.02, fee=0.00585 (REGULAR: 0.5%)
         assert rate == pytest.approx(1.19585, rel=1e-5)
 
-    @patch('rate_calculation_service.smtplib.SMTP')
-    @patch('rate_calculation_service.sqlite3.connect')
+    @patch(PATCH_SMTP)
+    @patch(PATCH_DB)
     def test_market_rate_gbp_to_eur(self, mock_db, mock_smtp):
         setup_mocks(mock_db, mock_smtp)
         service = RateCalculationService()
@@ -80,8 +83,8 @@ class TestRateCalculationServiceMarketRates:
         # market_rate=0.85, spread=0.02, fee=0.00425 (REGULAR: 0.5%)
         assert rate == pytest.approx(0.87425, rel=1e-5)
 
-    @patch('rate_calculation_service.smtplib.SMTP')
-    @patch('rate_calculation_service.sqlite3.connect')
+    @patch(PATCH_SMTP)
+    @patch(PATCH_DB)
     def test_unsupported_currency_pair_raises_value_error(self, mock_db, mock_smtp):
         setup_mocks(mock_db, mock_smtp)
         service = RateCalculationService()
@@ -93,8 +96,8 @@ class TestRateCalculationServiceMarketRates:
 
 class TestRateCalculationServiceSpreads:
 
-    @patch('rate_calculation_service.smtplib.SMTP')
-    @patch('rate_calculation_service.sqlite3.connect')
+    @patch(PATCH_SMTP)
+    @patch(PATCH_DB)
     def test_spread_for_spain_client(self, mock_db, mock_smtp):
         setup_mocks(mock_db, mock_smtp)
         service = RateCalculationService()
@@ -104,8 +107,8 @@ class TestRateCalculationServiceSpreads:
 
         assert rate == pytest.approx(1.23 + 0.02 + 0.00615, rel=1e-5)
 
-    @patch('rate_calculation_service.smtplib.SMTP')
-    @patch('rate_calculation_service.sqlite3.connect')
+    @patch(PATCH_SMTP)
+    @patch(PATCH_DB)
     def test_spread_for_uk_regular_client(self, mock_db, mock_smtp):
         setup_mocks(mock_db, mock_smtp)
         service = RateCalculationService()
@@ -115,8 +118,8 @@ class TestRateCalculationServiceSpreads:
 
         assert rate == pytest.approx(1.23 + 0.015 + 0.00615, rel=1e-5)
 
-    @patch('rate_calculation_service.smtplib.SMTP')
-    @patch('rate_calculation_service.sqlite3.connect')
+    @patch(PATCH_SMTP)
+    @patch(PATCH_DB)
     def test_spread_for_uk_vip_client(self, mock_db, mock_smtp):
         setup_mocks(mock_db, mock_smtp)
         service = RateCalculationService()
@@ -126,8 +129,8 @@ class TestRateCalculationServiceSpreads:
 
         assert rate == pytest.approx(1.23 + 0.005 + 0.0, rel=1e-5)
 
-    @patch('rate_calculation_service.smtplib.SMTP')
-    @patch('rate_calculation_service.sqlite3.connect')
+    @patch(PATCH_SMTP)
+    @patch(PATCH_DB)
     def test_spread_for_uk_new_client(self, mock_db, mock_smtp):
         setup_mocks(mock_db, mock_smtp)
         service = RateCalculationService()
@@ -137,8 +140,8 @@ class TestRateCalculationServiceSpreads:
 
         assert rate == pytest.approx(1.23 + 0.03 + 0.0123, rel=1e-5)
 
-    @patch('rate_calculation_service.smtplib.SMTP')
-    @patch('rate_calculation_service.sqlite3.connect')
+    @patch(PATCH_SMTP)
+    @patch(PATCH_DB)
     def test_spread_for_usa_client(self, mock_db, mock_smtp):
         setup_mocks(mock_db, mock_smtp)
         service = RateCalculationService()
@@ -148,8 +151,8 @@ class TestRateCalculationServiceSpreads:
 
         assert rate == pytest.approx(1.23 + 0.025 + 0.00615, rel=1e-5)
 
-    @patch('rate_calculation_service.smtplib.SMTP')
-    @patch('rate_calculation_service.sqlite3.connect')
+    @patch(PATCH_SMTP)
+    @patch(PATCH_DB)
     def test_spread_for_other_country_client(self, mock_db, mock_smtp):
         setup_mocks(mock_db, mock_smtp)
         service = RateCalculationService()
@@ -162,8 +165,8 @@ class TestRateCalculationServiceSpreads:
 
 class TestRateCalculationServiceFees:
 
-    @patch('rate_calculation_service.smtplib.SMTP')
-    @patch('rate_calculation_service.sqlite3.connect')
+    @patch(PATCH_SMTP)
+    @patch(PATCH_DB)
     def test_fee_is_zero_for_vip_client(self, mock_db, mock_smtp):
         setup_mocks(mock_db, mock_smtp)
         service = RateCalculationService()
@@ -174,8 +177,8 @@ class TestRateCalculationServiceFees:
         # market=1.23, spread=0.02, fee=0.0
         assert rate == pytest.approx(1.23 + 0.02 + 0.0, rel=1e-5)
 
-    @patch('rate_calculation_service.smtplib.SMTP')
-    @patch('rate_calculation_service.sqlite3.connect')
+    @patch(PATCH_SMTP)
+    @patch(PATCH_DB)
     def test_fee_is_one_percent_for_new_client(self, mock_db, mock_smtp):
         setup_mocks(mock_db, mock_smtp)
         service = RateCalculationService()
@@ -186,8 +189,8 @@ class TestRateCalculationServiceFees:
         # market=1.23, spread=0.02, fee=0.0123
         assert rate == pytest.approx(1.23 + 0.02 + 0.0123, rel=1e-5)
 
-    @patch('rate_calculation_service.smtplib.SMTP')
-    @patch('rate_calculation_service.sqlite3.connect')
+    @patch(PATCH_SMTP)
+    @patch(PATCH_DB)
     def test_fee_is_half_percent_for_regular_client(self, mock_db, mock_smtp):
         setup_mocks(mock_db, mock_smtp)
         service = RateCalculationService()
@@ -201,8 +204,8 @@ class TestRateCalculationServiceFees:
 
 class TestRateCalculationServiceIntegration:
 
-    @patch('rate_calculation_service.smtplib.SMTP')
-    @patch('rate_calculation_service.sqlite3.connect')
+    @patch(PATCH_SMTP)
+    @patch(PATCH_DB)
     def test_complete_flow_vip_uk_client_usd_to_gbp(self, mock_db, mock_smtp):
         setup_mocks(mock_db, mock_smtp)
 
@@ -213,8 +216,8 @@ class TestRateCalculationServiceIntegration:
         expected_rate = 1.45 + 0.005 + 0.0
         assert rate == pytest.approx(expected_rate, rel=1e-5)
 
-    @patch('rate_calculation_service.smtplib.SMTP')
-    @patch('rate_calculation_service.sqlite3.connect')
+    @patch(PATCH_SMTP)
+    @patch(PATCH_DB)
     def test_complete_flow_new_usa_client_eur_to_gbp(self, mock_db, mock_smtp):
         setup_mocks(mock_db, mock_smtp)
 
@@ -225,8 +228,8 @@ class TestRateCalculationServiceIntegration:
         expected_rate = 1.17 + 0.025 + 0.0117
         assert rate == pytest.approx(expected_rate, rel=1e-5)
 
-    @patch('rate_calculation_service.smtplib.SMTP')
-    @patch('rate_calculation_service.sqlite3.connect')
+    @patch(PATCH_SMTP)
+    @patch(PATCH_DB)
     def test_complete_flow_regular_spain_client_gbp_to_eur(self, mock_db, mock_smtp):
         setup_mocks(mock_db, mock_smtp)
 
