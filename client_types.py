@@ -1,0 +1,3 @@
+VIP = "VIP"
+REGULAR = "REGULAR"
+NEW = "NEW"
